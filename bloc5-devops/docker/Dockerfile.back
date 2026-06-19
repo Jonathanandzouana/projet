@@ -1,0 +1,20 @@
+# back PHP-FPM (bloc 2) - jonathan
+# multi-stage : on prepare les sources dans un 1er etage puis on copie
+# seulement le strict necessaire dans l'image finale
+
+FROM php:8.3-fpm-alpine AS prep
+WORKDIR /staging
+COPY bloc2-backend/ ./
+RUN rm -f schema.sql
+
+FROM php:8.3-fpm-alpine
+RUN docker-php-ext-install pdo pdo_mysql opcache
+
+RUN addgroup -g 4100 servant && adduser -D -H -u 4100 -G servant servant
+
+WORKDIR /var/www/back
+COPY --chown=servant:servant --from=prep /staging/ /var/www/back/
+
+USER servant
+EXPOSE 9000
+CMD ["php-fpm"]

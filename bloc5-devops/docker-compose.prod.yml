@@ -1,0 +1,19 @@
+# surcouche pour la prod, a combiner avec docker-compose.yml :
+# docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# en prod : pas de port 80 expose directement (on passe par un proxy amont
+# avec TLS, type Caddy + letsencrypt), restart: always plus agressif,
+# et le schema sql n'est plus monte (la base est censee deja exister).
+
+services:
+  proxy:
+    ports: !reset []
+    expose:
+      - "80"
+    restart: always
+  back:
+    restart: always
+  bdd:
+    volumes:
+      - table_data:/var/lib/mysql
+    restart: always

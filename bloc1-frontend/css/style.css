@@ -1,0 +1,264 @@
+/* Borne Wakdo - Jonathan
+   Palette : vert mousse (#3f7d5c) + abricot (#e8915b) + creme (#f4f0e8) + charbon (#2c2a26)
+   Police  : DM Sans
+   Mise en page : en-tete centre + rubriques en grille + plateau en panneau central */
+
+:root {
+    --mousse: #3f7d5c;
+    --mousse-fonce: #2f5f46;
+    --abricot: #e8915b;
+    --creme: #f4f0e8;
+    --charbon: #2c2a26;
+    --sourd: #8a857b;
+    --carte: #fffdf8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--creme);
+    color: var(--charbon);
+    min-height: 100vh;
+}
+
+/* seuil d'accueil */
+.seuil {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 20%, var(--mousse) 0%, var(--mousse-fonce) 100%);
+    display: grid;
+    place-items: center;
+    z-index: 40;
+    padding: 1.5rem;
+}
+.seuil-carte { text-align: center; color: var(--creme); }
+.seuil-marque { font-size: 2rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+.seuil-phrase { font-size: 1.3rem; font-weight: 500; margin: 1rem 0 2.6rem; }
+.seuil-choix { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+.seuil-pave {
+    background: var(--creme);
+    color: var(--mousse-fonce);
+    border: 0;
+    border-radius: 20px;
+    padding: 2.2rem 2.8rem;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .7rem;
+    min-width: 190px;
+    transition: transform .15s ease;
+}
+.seuil-pave:hover { transform: translateY(-5px); }
+.seuil-glyphe { font-size: 2.6rem; }
+
+/* en-tete centre */
+.entete {
+    text-align: center;
+    background: var(--carte);
+    padding: 1.4rem 1.5rem 1rem;
+    border-bottom: 3px solid var(--abricot);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.entete-marque { font-size: 1.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--mousse); }
+.entete-mode { color: var(--sourd); margin-top: .2rem; }
+.entete-plateau {
+    margin-top: .9rem;
+    background: var(--abricot);
+    color: var(--charbon);
+    border: 0;
+    border-radius: 30px;
+    padding: .6rem 1.6rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.entete-plateau:hover { background: #d97f47; }
+
+/* rubriques en grille */
+.rubriques {
+    max-width: 1080px;
+    margin: 1.6rem auto 0;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: .8rem;
+}
+.rubrique {
+    background: var(--carte);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: .9rem .5rem;
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--charbon);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    box-shadow: 0 3px 10px rgba(44, 42, 38, .06);
+}
+.rubrique img { width: 42px; height: 42px; object-fit: contain; }
+.rubrique.active { border-color: var(--mousse); color: var(--mousse-fonce); }
+
+/* rayon de produits */
+.rayon { max-width: 1080px; margin: 1.8rem auto; padding: 0 1.5rem; }
+.rayon-titre { font-size: 1.6rem; margin-bottom: 1.2rem; color: var(--mousse); text-transform: capitalize; }
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.2rem;
+}
+.carte {
+    background: var(--carte);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(44, 42, 38, .08);
+    display: flex;
+    flex-direction: column;
+}
+.carte-vignette { background: var(--creme); aspect-ratio: 1 / 1; display: grid; place-items: center; }
+.carte-vignette img { width: 82%; height: 82%; object-fit: contain; }
+.carte-bas { padding: 1rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.carte-nom { font-weight: 700; }
+.carte-prix { color: var(--abricot); font-weight: 700; font-size: 1.1rem; }
+.carte-action {
+    margin-top: auto;
+    background: var(--mousse);
+    color: var(--creme);
+    border: 0;
+    border-radius: 10px;
+    padding: .65rem;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.carte-action:hover { background: var(--mousse-fonce); }
+
+/* voiles et panneaux centraux */
+.voile {
+    position: fixed;
+    inset: 0;
+    background: rgba(44, 42, 38, .55);
+    display: grid;
+    place-items: center;
+    z-index: 50;
+    padding: 1rem;
+}
+.panneau, .ticket {
+    background: var(--carte);
+    border-radius: 18px;
+    padding: 1.9rem;
+    width: min(560px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+.panneau h2 { color: var(--mousse); margin-bottom: 1rem; }
+.panneau-tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.panneau-tete h2 { margin: 0; }
+.panneau-croix { background: none; border: 0; font-size: 1.9rem; line-height: 1; cursor: pointer; color: var(--sourd); }
+.panneau-croix.flotte { position: absolute; top: 1rem; right: 1.2rem; }
+
+.panneau-liste { list-style: none; margin-bottom: 1rem; }
+.panneau-liste li { padding: .65rem 0; border-bottom: 1px solid var(--creme); display: flex; justify-content: space-between; gap: .5rem; }
+.ligne-retrait { border: 0; background: none; cursor: pointer; color: var(--abricot); font-weight: 700; font-size: 1.1rem; }
+.panneau-total { font-size: 1.25rem; font-weight: 700; text-align: right; margin-bottom: 1.1rem; }
+
+.compose-info { color: var(--sourd); margin-bottom: 1rem; }
+.compose-groupe { margin-bottom: 1.2rem; }
+.compose-groupe h3 { font-size: 1rem; margin-bottom: .5rem; color: var(--mousse-fonce); }
+.compose-choix {
+    display: inline-block;
+    border: 2px solid var(--creme);
+    background: var(--creme);
+    border-radius: 22px;
+    padding: .4rem .9rem;
+    margin: .22rem;
+    cursor: pointer;
+    font-size: .9rem;
+}
+.compose-choix.retenu { background: var(--mousse); color: var(--creme); border-color: var(--mousse); }
+
+#champNumero {
+    width: 100%;
+    padding: .75rem;
+    border: 2px solid var(--creme);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1.15rem;
+    margin: .9rem 0;
+}
+.avis { color: var(--abricot); font-weight: 700; margin-bottom: .6rem; }
+
+.bouton-plein {
+    background: var(--mousse);
+    color: var(--creme);
+    border: 0;
+    border-radius: 12px;
+    padding: .9rem;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+}
+.bouton-plein:hover { background: var(--mousse-fonce); }
+
+/* ticket */
+.ticket { text-align: center; }
+.ticket-marque { font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--mousse); }
+.ticket-mention { color: var(--sourd); margin-top: 1rem; }
+.ticket-numero { font-size: 3.6rem; font-weight: 700; color: var(--abricot); }
+.ticket-mode { font-weight: 500; margin-bottom: .6rem; }
+.ticket-lignes { list-style: none; background: var(--creme); border-radius: 12px; padding: 1rem; margin: 1rem 0; text-align: left; }
+.ticket-lignes li { padding: .25rem 0; }
+.ticket-total { font-weight: 700; font-size: 1.2rem; }
+.ticket-attente { color: var(--sourd); margin: .6rem 0 1.2rem; }
+
+/* Label masqué visuellement mais lu par les lecteurs d'écran */
+.visu-cache {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0);
+    white-space: nowrap; border: 0;
+}
+
+/* Champ en erreur : on entoure d'abricot pour signaler */
+.saisie-fausse { outline: 2px solid var(--abricot); outline-offset: 2px; }
+
+/* Tablette : grille plus compacte */
+@media (max-width: 900px) {
+    .grille { grid-template-columns: repeat(2, 1fr); }
+    .panneau { max-width: 90vw; }
+    .entete { padding: .8rem 1rem; }
+}
+
+/* Mobile : tout en colonne */
+@media (max-width: 600px) {
+    .seuil-choix { flex-direction: column; }
+    .rayon-titre { font-size: 1.35rem; }
+    .grille { grid-template-columns: 1fr; }
+    .rubriques { padding: .4rem; }
+}
+
+/* Ticket à l'impression : noir et blanc, le strict nécessaire */
+@media print {
+    body { background: #ffffff; color: #000000; font-family: serif; }
+    .seuil, .entete, .rubriques, .rayon, .voile:not(#voileTicket) { display: none !important; }
+    #voileTicket { position: static; background: none; }
+    .ticket { box-shadow: none; border: 1px dashed #000000; }
+    .ticket-numero { color: #000000; }
+    .bouton-plein, .panneau-croix { display: none; }
+}
